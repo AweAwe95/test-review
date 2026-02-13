@@ -1,9 +1,13 @@
-import React from 'react';
-import { render, screen } from '@testing-library/react';
-import App from './index';
+import { render, screen } from '@testing-library/react'
+import { Provider } from 'react-redux'
+import store from '../../store'
+import App from './index'
 
-test('renders learn react link', () => {
-  render(<App />);
-  const linkElement = screen.getByText(/All right reserved/i);
-  expect(linkElement).toBeInTheDocument();
-});
+test('renders the app header', () => {
+  render(
+    <Provider store={store}>
+      <App />
+    </Provider>,
+  )
+  expect(screen.getByText(/Todo List/i)).toBeInTheDocument()
+})

@@ -1,4 +1,21 @@
-.user {
-    width: 200px;
-    margin-left: 15px;
+.select {
+  padding: 4px 8px;
+  font-size: 0.8125rem;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  outline: none;
+  cursor: pointer;
+  max-width: 140px;
+  flex-shrink: 0;
+  transition: border-color 0.15s;
+}
+
+.select:focus {
+  border-color: var(--color-accent);
+}
+
+.placeholder {
+  color: var(--color-muted);
 }

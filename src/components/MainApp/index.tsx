@@ -1,90 +1,63 @@
-import React from 'react';
-import { Form } from 'react-bootstrap';
-import { InputNewTodo } from '../InputNewTodo';
-import UserSelect from '../UserSelect';
-import { connect } from 'react-redux';
-import styles from './MainApp.module.css';
+import { useState } from 'react'
+import { useAppDispatch, useAppSelector } from '../../store/hooks'
+import { addTodo, updateTodo, removeTodo } from '../../store/todoSlice'
+import InputNewTodo from '../InputNewTodo'
+import UserSelect from '../UserSelect'
+import styles from './MainApp.module.css'
 
+function MainApp() {
+  const dispatch = useAppDispatch()
+  const todos = useAppSelector((state) => state.todos.items)
+  const [todoTitle, setTodoTitle] = useState('')
 
-type Todo = {
-    title: string,
-    user?: number,
-    isDone: boolean,
+  const allDone = todos.length > 0 && todos.every((t) => t.isDone)
+
+  const handleSubmit = (title: string) => {
+    dispatch(addTodo({ title, isDone: false }))
+    setTodoTitle('')
+  }
+
+  return (
+    <div>
+      <InputNewTodo value={todoTitle} onChange={setTodoTitle} onSubmit={handleSubmit} />
+
+      {todos.length > 0 && (
+        <label className={styles.summary}>
+          <input type="checkbox" checked={allDone} readOnly />
+          {allDone ? 'All done!' : `${todos.filter((t) => t.isDone).length} / ${todos.length} done`}
+        </label>
+      )}
+
+      <hr className={styles.divider} />
+
+      {todos.length === 0 ? (
+        <p className={styles.empty}>No todos yet. Add one above!</p>
+      ) : (
+        todos.map((todo, idx) => (
+          <div key={idx} className={styles.todo}>
+            <input
+              type="checkbox"
+              className={styles.checkbox}
+              checked={todo.isDone}
+              onChange={() =>
+                dispatch(updateTodo({ index: idx, changes: { isDone: !todo.isDone } }))
+              }
+            />
+            <span className={`${styles.title} ${todo.isDone ? styles.done : ''}`}>
+              {todo.title}
+            </span>
+            <UserSelect
+              value={todo.user}
+              onChange={(userId) => dispatch(updateTodo({ index: idx, changes: { user: userId } }))}
+            />
+            <button className={styles.remove} onClick={() => dispatch(removeTodo(idx))}>
+              &times;
+            </button>
+          </div>
+        ))
+      )}
+    </div>
+  )
 }
 
-type MainAppProps = {
-    todos: Todo[],
-    addTodo: (t: Todo) => void,
-    changeTodo: (todos: Todo[]) => void,
-}
-type MainAppState = {
-    todoTitle: string
-};
-
-class Index extends React.Component<MainAppProps, MainAppState> {
-    constructor(props: MainAppProps) {
-        super(props);
-        this.state = { todoTitle: '' }
-    }
-    handleTodoTitle = (todoTitle: string) => {
-        this.setState({ todoTitle })
-    }
-
-    handleSubmitTodo = (todo: any) => {
-        this.props.addTodo(todo)
-    }
-
-    render() {
-        const { todoTitle } = this.state;
-        window.allTodosIsDone = true;
-
-        this.props.todos.map(t => {
-            if (!t.isDone) {
-                window.allTodosIsDone = false
-            } else {
-                window.allTodosIsDone = true
-            }
-        });
-
-        return (
-            <div>
-                <Form.Check type="checkbox" label="all todos is done!" checked={window.allTodosIsDone}/>
-                <hr/>
-                <InputNewTodo todoTitle={todoTitle} onChange={this.handleTodoTitle} onSubmit={this.handleSubmitTodo}/>
-                {this.props.todos.map((t, idx) => (
-                    <div className={styles.todo} >
-                        {t.title}
-                        <UserSelect user={t.user} idx={idx}/>
-                        <Form.Check
-                            style={{ marginTop: -8, marginLeft: 5 }}
-                            type="checkbox" checked={t.isDone} onChange={(e) => {
-                            const changedTodos = this.props.todos.map((t, index) => {
-                                const res = { ...t }
-                                if (index == idx) {
-                                    res.isDone = !t.isDone;
-                                }
-                                return res;
-
-                            })
-                            this.props.changeTodo(changedTodos)
-
-                        }}
-                        />
-                    </div>
-                ))}
-            </div>
-        );
-    }
-}
-
-export default connect(
-    (state) => ({}),
-    (dispatch) => ({
-        addTodo: (todo: any) => {
-            dispatch({type: 'ADD_TODO', payload: todo});
-        },
-        changeTodo: (todos: any) => dispatch({type: 'CHANGE_TODOS', payload: todos}),
-        removeTodo: (index: number) => dispatch({type: 'REMOVE_TODOS', payload: index}),
-    })
-
-)(Index);
+export default MainApp
