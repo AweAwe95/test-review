@@ -1,0 +1,2 @@
+1. project created through Create React App (already deprecated), better use Vite
+2. outdated dependencies in package.json, update them using npx
