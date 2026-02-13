@@ -1,0 +1,30 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.header {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+.footer {
+  margin-top: auto;
+  padding-top: 48px;
+  text-align: center;
+}
+
+.footerLink {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  text-decoration: none;
+}
+
+.footerLink:hover {
+  text-decoration: underline;
+}

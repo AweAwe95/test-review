@@ -1,28 +1,15 @@
 import { configureStore } from '@reduxjs/toolkit'
+import todoSlice from '../features/todos/todoSlice'
+import usersSlice from '../features/users/usersSlice'
 
-export default configureStore({
-    reducer: {
-        list: (state = {todos: []}, action) => {
-            switch (action.type) {
-                case 'ADD_TODO': {
-                    const newState = state;
-                    newState.todos.push(action.payload);
-                    return newState;
-                }
-                case 'REMOVE_TODO': {
-                    return {
-                        ...state,
-                        todos: state.todos.filter((t: any, index: number) => index !== action.payload),
-                    };
-                }
-                case 'CHANGE_TODOS': {
-                    return {
-                        todos: action.payload,
-                    };
-                }
-                default:
-                    return state;
-            }
-        }
-    }
+const store = configureStore({
+  reducer: {
+    todos: todoSlice,
+    users: usersSlice,
+  },
 })
+
+export type RootState = ReturnType<typeof store.getState>
+export type AppDispatch = typeof store.dispatch
+
+export default store
