@@ -1,11 +1,17 @@
 .todo {
     width: 400px;
+    /* REVIEW [STYLE]: Fixed width (400px) is not responsive  - will overflow or look
+       wrong on smaller screens. Consider using max-width with percentage or responsive units. */
     height:50px;
+    /* REVIEW [STYLE]: Fixed height (50px) will clip long todo titles.
+       Consider min-height or auto height with padding. */
     display: flex;
     box-shadow: 6px 8px 4px 1px rgb(0 0 0 / 20%);
     text-align: left;
     margin-bottom: 10px;
     padding-left: 10px;
     background: lightgrey;
+    /* REVIEW [STYLE]: Hardcoded color "lightgrey" - should use CSS variables or a design token
+       for consistency and theming support. */
     align-items: center;
 }

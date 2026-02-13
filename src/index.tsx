@@ -19,3 +19,5 @@ ReactDOM.render(
 // to log results (for example: reportWebVitals(console.log))
 // or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
 reportWebVitals(console.log);
+// REVIEW: reportWebVitals is called with console.log - this will spam the browser console with performance metrics
+// on every page load. Should be removed or conditionally enabled only in development.

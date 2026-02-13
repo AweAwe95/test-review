@@ -10,11 +10,18 @@
       "./node_modules/@types/",
       "./src/**"
     ],
+    // REVIEW [BUG]: typeRoots does not support glob patterns. "./src/**" does nothing here.
+    // global.d.ts works only because "include": ["src"] picks it up, not because of typeRoots.
+    // Should be a directory path like "./src/types" or removed entirely.
     "allowJs": true,
+    // REVIEW: No .js files exist in the project  - allowJs is unnecessary.
     "skipLibCheck": true,
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
+    // REVIEW: Redundant - esModuleInterop already implies allowSyntheticDefaultImports.
     "strict": true,
+    // REVIEW: strict is enabled which is good, but the codebase uses `any` extensively,
+    // defeating the purpose of strict mode.
     "forceConsistentCasingInFileNames": true,
     "noFallthroughCasesInSwitch": true,
     "module": "esnext",

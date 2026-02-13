@@ -1,5 +1,8 @@
 .new-todo {
     width: 400px;
+    /* REVIEW [STYLE]: Fixed width (400px) - not responsive. Same value as .todo in MainApp,
+       should be a shared CSS variable to keep them in sync. */
     height:50px;
+    /* REVIEW [STYLE]: Missing spacing after "height:" - inconsistent formatting (height:50px vs width: 400px). */
     font-size: 30px;
 }

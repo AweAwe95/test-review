@@ -50,3 +50,6 @@ You don’t have to ever use `eject`. The curated feature set is suitable for sm
 You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
 
 To learn React, check out the [React documentation](https://reactjs.org/).
+
+<!-- REVIEW: The entire README is a default CRA-generated template with no useful project-specific information (no description, architecture, or setup instructions). -->
+<!-- REVIEW: `yarn run demo` does not work - the demo script mixes npm and yarn (`npm run build && npx serve -s build`). Should use `yarn build` instead. -->
