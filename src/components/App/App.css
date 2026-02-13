@@ -13,6 +13,8 @@
   padding-left: 30px;
   padding-right: 2em;
 }
+/* REVIEW [STYLE]: Inconsistent CSS units - padding-left uses px, padding-right uses em.
+   Pick one unit system and be consistent. */
 
 .App-logo {
   height: 40vmin;
@@ -45,6 +47,8 @@
     transform: rotate(360deg);
   }
 }
+/* REVIEW [CLEANUP]: .App-logo, @keyframes App-logo-spin, .App-link classes above are unused
+   (logo is commented out). Dead CSS should be removed. */
 
 .App-footer-link {
   color: black;
