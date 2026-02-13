@@ -1,6 +1,6 @@
 import { configureStore } from '@reduxjs/toolkit'
-import todoSlice from './todoSlice'
-import usersSlice from './usersSlice'
+import todoSlice from '../features/todos/todoSlice'
+import usersSlice from '../features/users/usersSlice'
 
 const store = configureStore({
   reducer: {

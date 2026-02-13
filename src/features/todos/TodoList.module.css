@@ -7,12 +7,6 @@
   color: var(--color-muted);
 }
 
-.summary input[type='checkbox'] {
-  width: 16px;
-  height: 16px;
-  accent-color: var(--color-accent);
-}
-
 .divider {
   border: none;
   border-top: 1px solid var(--color-border);

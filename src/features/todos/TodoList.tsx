@@ -1,31 +1,30 @@
 import { useState } from 'react'
 import { useAppDispatch, useAppSelector } from '../../store/hooks'
-import { addTodo, updateTodo, removeTodo } from '../../store/todoSlice'
-import InputNewTodo from '../InputNewTodo'
-import UserSelect from '../UserSelect'
-import styles from './MainApp.module.css'
+import { addTodo, updateTodo, removeTodo, selectAllTodos } from './todoSlice'
+import TodoInput from './TodoInput'
+import UserSelect from '../users/UserSelect'
+import styles from './TodoList.module.css'
 
-function MainApp() {
+function TodoList() {
   const dispatch = useAppDispatch()
-  const todos = useAppSelector((state) => state.todos.items)
+  const todos = useAppSelector((state) => selectAllTodos(state.todos))
   const [todoTitle, setTodoTitle] = useState('')
 
   const allDone = todos.length > 0 && todos.every((t) => t.isDone)
 
   const handleSubmit = (title: string) => {
-    dispatch(addTodo({ title, isDone: false }))
+    dispatch(addTodo(title))
     setTodoTitle('')
   }
 
   return (
     <div>
-      <InputNewTodo value={todoTitle} onChange={setTodoTitle} onSubmit={handleSubmit} />
+      <TodoInput value={todoTitle} onChange={setTodoTitle} onSubmit={handleSubmit} />
 
       {todos.length > 0 && (
-        <label className={styles.summary}>
-          <input type="checkbox" checked={allDone} readOnly />
+        <p className={styles.summary}>
           {allDone ? 'All done!' : `${todos.filter((t) => t.isDone).length} / ${todos.length} done`}
-        </label>
+        </p>
       )}
 
       <hr className={styles.divider} />
@@ -33,14 +32,14 @@ function MainApp() {
       {todos.length === 0 ? (
         <p className={styles.empty}>No todos yet. Add one above!</p>
       ) : (
-        todos.map((todo, idx) => (
-          <div key={idx} className={styles.todo}>
+        todos.map((todo) => (
+          <div key={todo.id} className={styles.todo}>
             <input
               type="checkbox"
               className={styles.checkbox}
               checked={todo.isDone}
               onChange={() =>
-                dispatch(updateTodo({ index: idx, changes: { isDone: !todo.isDone } }))
+                dispatch(updateTodo({ id: todo.id, changes: { isDone: !todo.isDone } }))
               }
             />
             <span className={`${styles.title} ${todo.isDone ? styles.done : ''}`}>
@@ -48,9 +47,11 @@ function MainApp() {
             </span>
             <UserSelect
               value={todo.user}
-              onChange={(userId) => dispatch(updateTodo({ index: idx, changes: { user: userId } }))}
+              onChange={(userId) =>
+                dispatch(updateTodo({ id: todo.id, changes: { user: userId } }))
+              }
             />
-            <button className={styles.remove} onClick={() => dispatch(removeTodo(idx))}>
+            <button className={styles.remove} onClick={() => dispatch(removeTodo(todo.id))}>
               &times;
             </button>
           </div>
@@ -60,4 +61,4 @@ function MainApp() {
   )
 }
 
-export default MainApp
+export default TodoList

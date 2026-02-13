@@ -1,4 +1,4 @@
-import styles from './InputNewTodo.module.css'
+import styles from './TodoInput.module.css'
 
 interface Props {
   value: string
@@ -6,7 +6,7 @@ interface Props {
   onSubmit: (title: string) => void
 }
 
-function InputNewTodo({ value, onChange, onSubmit }: Props) {
+function TodoInput({ value, onChange, onSubmit }: Props) {
   const trimmed = value.trim()
 
   const handleSubmit = () => {
@@ -39,4 +39,4 @@ function InputNewTodo({ value, onChange, onSubmit }: Props) {
   )
 }
 
-export default InputNewTodo
+export default TodoInput

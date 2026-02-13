@@ -19,12 +19,12 @@
   text-align: center;
 }
 
-.footer a {
+.footerLink {
   color: var(--color-muted);
   font-size: 0.75rem;
   text-decoration: none;
 }
 
-.footer a:hover {
+.footerLink:hover {
   text-decoration: underline;
 }
